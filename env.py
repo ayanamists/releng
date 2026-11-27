@@ -11,7 +11,7 @@ import subprocess
 import sys
 from typing import Callable, Dict, List, Literal, Optional, Tuple
 
-from . import env_android, env_apple, env_generic, machine_file
+from . import env_android, env_apple, env_generic, env_ohos, machine_file
 from .machine_file import bool_to_meson, str_to_meson, strv_to_meson
 from .machine_spec import MachineSpec
 
@@ -143,6 +143,8 @@ def generate_machine_config(machine: MachineSpec,
         impl = env_apple
     elif machine.os == "android":
         impl = env_android
+    elif machine.os == "ohos":
+        impl = env_ohos
     else:
         impl = env_generic
 

@@ -58,6 +58,9 @@ class MachineSpec:
                 else:
                     os = kernel
 
+                if system == "ohos":
+                    os = "ohos"
+
                 if arch[0] == "i":
                     arch = "x86"
                 elif arch == "arm":
@@ -198,6 +201,10 @@ class MachineSpec:
     def system(self) -> str:
         if self.config == "kernel":
             return "none"
+        if self.os == "ohos":
+            # Reuse the Linux-compatible userspace backends, with a distinct
+            # subsystem for OHOS-specific behavior. This is not a kernel probe.
+            return "linux"
         return "darwin" if self.is_apple else self.os
 
     @property
@@ -349,6 +356,7 @@ ARCHS = {
 
 KERNELS = {
     "windows": "nt",
+    "ohos":    "linux",
 
     "macos":   "xnu",
     "ios":     "xnu",

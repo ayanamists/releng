@@ -57,6 +57,26 @@ $ ./configure --host=android-arm64
 $ make
   ```
 
+### HarmonyOS / OpenHarmony (ARM64)
+
+Point `OHOS_NATIVE_HOME` at the Native SDK directory containing `llvm/` and
+`sysroot/`, then configure with `--host=ohos-arm64`. The compiler triplets
+`aarch64-linux-ohos` and `aarch64-unknown-linux-ohos` select the same target.
+The initial target supports ARM64 only.
+
+```sh
+$ export OHOS_NATIVE_HOME=/path/to/sdk/native
+$ ./configure --host=ohos-arm64 --without-prebuilds=sdk:host
+$ make
+```
+
+This selects the SDK's Clang and OHOS sysroot, preserving the `ohos` subsystem
+while reusing Linux-compatible userspace backends. The Meson `linux` system and
+kernel fields describe that compatibility choice; they do not identify the
+device's actual kernel. Cross-compilation does not establish runtime API or
+executable-memory support. Host dependencies must be built from source until
+an OHOS SDK bundle is available.
+
 ### Raspberry Pi
 
   ```sh
